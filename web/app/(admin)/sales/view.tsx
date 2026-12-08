@@ -2,6 +2,7 @@
 
 import { ResourceManager, type CrudColumn, type CrudField } from "@/components/car-erp/crud";
 import { Badge } from "@/components/ui/badge";
+import { buttonVariants } from "@/components/ui/button";
 import {
   carLabel,
   demoToday,
@@ -12,6 +13,8 @@ import {
   type Sale,
 } from "@/data/car-erp";
 import { carOptionLabel, useCarErp } from "@/lib/car-store";
+import { Printer } from "lucide-react";
+import Link from "next/link";
 
 const emptyForm: Record<string, string> = {
   carId: "",
@@ -89,7 +92,27 @@ export function SalesView() {
     {
       key: "receipt",
       label: "Receipt",
-      render: (sale) => <span className="font-medium">#{sale.receiptNo}</span>,
+      render: (sale) => (
+        <div className="flex items-center gap-1">
+          <Link
+            href={`/sales/receipt/${sale.id}`}
+            target="_blank"
+            rel="noreferrer"
+            className="font-medium text-primary hover:underline"
+          >
+            #{sale.receiptNo}
+          </Link>
+          <Link
+            href={`/sales/receipt/${sale.id}`}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={`Print receipt #${sale.receiptNo}`}
+            className={buttonVariants({ variant: "ghost", size: "icon-sm" })}
+          >
+            <Printer className="h-4 w-4" />
+          </Link>
+        </div>
+      ),
     },
     {
       key: "car",

@@ -12,6 +12,13 @@ export const siteConfig = {
   },
 } as const;
 
+// Dealership details printed on customer-facing documents.
+export const company = {
+  name: "Bingwa Wa Magari Used Company Ltd",
+  address: "Dar es Salaam, Tanzania",
+  phone: "+255 712 000 001",
+} as const;
+
 // Signed-in demo user shown in the header menu and profile pages.
 // Owner role per the Car ERP & CRM design (owner / manager / sales / accountant).
 export const demoUser = {

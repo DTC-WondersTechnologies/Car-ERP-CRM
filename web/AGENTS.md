@@ -9,7 +9,7 @@ Car-CRM-ERP is an ERP/CRM for **Bingwa Wa Magari Used Company Ltd**, a used-car 
 - UI text is **English**. Currency is displayed as **TSH**; money fields keep `*Tzs` names in the data layer.
 - The demo "today" is **2026-12-08** (`demoToday` in `data/car-erp.ts`). Demo months are Jul–Dec 2026.
 - Stack: Next.js 16 (App Router), React 19, TypeScript (strict), Tailwind CSS v4, Recharts.
-- Built on a Next.js admin template. The pristine template lives in `../ui/dropx-admin-v1.0.0` — never edit it; `web/` is the product.
+- Built on a Next.js admin template. The pristine template lives in `../ui/sample-ui` — never edit it; `web/` is the product.
 - There is no production backend yet. Data is typed demo data plus a client-side store persisted to `localStorage`, ready to swap for Supabase. The only server-side code is local PDF storage (see below).
 
 ## Commands
@@ -41,6 +41,7 @@ Product routes live in `app/(admin)/` and are wrapped by the sidebar/header layo
 | `/customers`            | Customer directory                                         |
 | `/leads`                | Lead pipeline (new → contacted → negotiating → won/lost)   |
 | `/sales`                | Sales, receipts and profit per sold car                    |
+| `/sales/receipt/[id]`   | Printable customer receipt (A4 / Save as PDF)              |
 | `/reports`              | Profit per car + Monthly / Daily / Annual sales, CSV export |
 | `/analytics`            | Charts across stock, sales, expenses, leads, documents, customers |
 | `/staff`                | Staff and roles                                            |
@@ -75,7 +76,7 @@ Authentication screens in `app/(auth)/auth/{simple,card,split}/…` are template
 - `public/documents/uploads/` — local PDF uploads (git-ignored, created at runtime)
 - `public/images/logo1.png` — source logo used by `LogoMark` and generated app icons
 - `../documents/` — project plan and system-design docs (schema, RLS, phases)
-- `../ui/dropx-admin-v1.0.0/` — pristine template restore source (do not modify)
+- `../ui/sample-ui/` — pristine template restore source (do not modify)
 
 ## Data and the live store
 
@@ -119,6 +120,13 @@ Documents store an optional attachment on `CarDocumentExpiry`: `fileUrl`, `fileN
 - Never delete the seeded PDFs in `public/documents/samples/`.
 - `PdfPreviewButton` opens the full-screen viewer (iframe + Download + Open in new tab). The "Open in new tab" fallback matters because iOS Safari often refuses inline PDFs.
 - This local storage only works on a writable Node host (`next dev` / `next start`). For serverless or read-only deployments, replace it with object storage (e.g. Supabase Storage) and keep the same metadata shape.
+
+## Printable receipts
+
+- The Sales table links each receipt number and its printer icon to `/sales/receipt/[id]`.
+- The receipt page lives outside the admin layout, so printing contains only the receipt.
+- It reads the live store, shows company, customer, vehicle, payment, totals and signature details, and has a **Print / Save PDF** button.
+- Print rules live in `app/globals.css` under `@media print`; the `.print-hide` class hides the toolbar and on-screen tip.
 
 ## Reports and analytics
 

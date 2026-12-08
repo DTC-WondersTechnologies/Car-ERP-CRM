@@ -344,3 +344,27 @@ body {
     border-bottom-width: 0;
   }
 }
+
+/* Printable sales receipts */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  .print-hide {
+    display: none !important;
+  }
+
+  body {
+    background: white !important;
+  }
+
+  .receipt-paper {
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}

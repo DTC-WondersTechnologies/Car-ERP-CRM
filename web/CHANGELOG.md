@@ -14,6 +14,7 @@ All notable changes to Car-CRM-ERP are documented in this file.
   customer charts
 - Local PDF upload for documents: attach, replace, remove and full-screen
   preview (download / open in new tab fallback)
+- Printable customer receipts at `/sales/receipt/[id]` with Print / Save as PDF
 - Shared branding: logo mark, favicon, Apple icon and Open Graph card
 
 ### Changed
