@@ -4,7 +4,7 @@ Prepared by Dino · 8 December 2026 · Draft
 
 ## Overview
 
-A web system, usable on phones, for Bingwa Wa Magari Used Company Ltd to manage car stock, costs, customers and sales in one place. Screens are in Swahili and money is in TZS.
+A web system, usable on phones, for Car-CRM-ERP Used Company Ltd to manage car stock, costs, customers and sales in one place. Screens are in Swahili and money is in TZS.
 
 The features below are assumptions until confirmed in a requirements meeting with the company.
 
@@ -12,7 +12,7 @@ The features below are assumptions until confirmed in a requirements meeting wit
 
 ERP organises how a business runs inside, while CRM organises how it deals with customers. This system combines both for a car yard.
 
-**ERP (Enterprise Resource Planning)** is software that keeps a company's internal resources and operations in one system: stock, money, documents, staff and reports. For Bingwa wa Magari it covers cars in stock, purchase and repair costs, profit per car, sales records and receipts. Its purpose is one shared, accurate record instead of notebooks, WhatsApp messages and scattered files.
+**ERP (Enterprise Resource Planning)** is software that keeps a company's internal resources and operations in one system: stock, money, documents, staff and reports. For Car-CRM-ERP it covers cars in stock, purchase and repair costs, profit per car, sales records and receipts. Its purpose is one shared, accurate record instead of notebooks, WhatsApp messages and scattered files.
 
 **CRM (Customer Relationship Management)** is software that records every customer and every conversation with them. For a car yard it covers leads, the car each person wants, follow-up dates, and past buyers. Its purpose is to make sure no interested customer is forgotten, and to turn enquiries into sales.
 
