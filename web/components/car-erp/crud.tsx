@@ -12,6 +12,7 @@ import {
   deletePdf,
   formatFileSize,
   parsePdf,
+  PDF_UPLOADS_ENABLED,
   serializePdf,
   uploadPdf,
   type PdfAttachment,
@@ -138,40 +139,48 @@ function FileField({
                 <Eye className="h-4 w-4" />
                 Preview
               </Button>
-              <Button
-                type="button"
-                variant="ghost"
-                size="sm"
-                onClick={() => inputRef.current?.click()}
-                disabled={uploading}
-              >
-                Replace
-              </Button>
-              <Button
-                type="button"
-                variant="ghost"
-                size="sm"
-                onClick={removeFile}
-                disabled={uploading}
-                className="text-destructive hover:bg-destructive/10 hover:text-destructive"
-              >
-                Remove
-              </Button>
+              {PDF_UPLOADS_ENABLED ? (
+                <>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => inputRef.current?.click()}
+                    disabled={uploading}
+                  >
+                    Replace
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="sm"
+                    onClick={removeFile}
+                    disabled={uploading}
+                    className="text-destructive hover:bg-destructive/10 hover:text-destructive"
+                  >
+                    Remove
+                  </Button>
+                </>
+              ) : null}
             </div>
           </div>
         ) : (
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-sm text-muted-foreground">No PDF attached.</p>
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              onClick={() => inputRef.current?.click()}
-              isLoading={uploading}
-            >
-              <Upload className="h-4 w-4" />
-              Upload PDF
-            </Button>
+            <p className="text-sm text-muted-foreground">
+              {PDF_UPLOADS_ENABLED ? "No PDF attached." : "No PDF attached. Uploads are disabled in this static demo."}
+            </p>
+            {PDF_UPLOADS_ENABLED ? (
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => inputRef.current?.click()}
+                isLoading={uploading}
+              >
+                <Upload className="h-4 w-4" />
+                Upload PDF
+              </Button>
+            ) : null}
           </div>
         )}
 

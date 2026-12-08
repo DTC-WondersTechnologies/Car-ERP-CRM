@@ -1,4 +1,6 @@
-const siteUrl = "https://car-crm-erp.vercel.app";
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  "https://dtc-wonderstechnologies.github.io/Car-ERP-CRM";
 
 export const siteConfig = {
   name: "Car-CRM-ERP",

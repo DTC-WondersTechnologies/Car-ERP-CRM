@@ -95,7 +95,7 @@ export function SalesView() {
       render: (sale) => (
         <div className="flex items-center gap-1">
           <Link
-            href={`/sales/receipt/${sale.id}`}
+            href={`/sales/receipt?id=${sale.id}`}
             target="_blank"
             rel="noreferrer"
             className="font-medium text-primary hover:underline"
@@ -103,7 +103,7 @@ export function SalesView() {
             #{sale.receiptNo}
           </Link>
           <Link
-            href={`/sales/receipt/${sale.id}`}
+            href={`/sales/receipt?id=${sale.id}`}
             target="_blank"
             rel="noreferrer"
             aria-label={`Print receipt #${sale.receiptNo}`}

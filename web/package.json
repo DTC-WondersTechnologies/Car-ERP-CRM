@@ -14,7 +14,7 @@
   "license": "MIT",
   "author": {
     "name": "Bingwa Wa Magari Used Company Ltd",
-    "url": "https://car-crm-erp.vercel.app"
+    "url": "https://dtc-wonderstechnologies.github.io/Car-ERP-CRM"
   },
   "engines": {
     "node": ">=20"
@@ -22,6 +22,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:pages": "node scripts/build-pages.mjs",
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",

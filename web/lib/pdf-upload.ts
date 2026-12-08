@@ -9,6 +9,13 @@ export interface PdfAttachment {
 
 export const MAX_PDF_BYTES = 10 * 1024 * 1024;
 
+// GitHub Pages is a static export: there is no API route to write files to.
+export const PDF_UPLOADS_ENABLED =
+  process.env.NEXT_PUBLIC_STATIC_DEMO !== "true";
+
+export const PDF_UPLOADS_DISABLED_MESSAGE =
+  "PDF uploads are disabled in this static demo. Seeded sample documents can still be previewed.";
+
 export function serializePdf(attachment: PdfAttachment | null): string {
   return attachment ? JSON.stringify(attachment) : "";
 }
@@ -38,6 +45,10 @@ export function formatFileSize(bytes: number): string {
 }
 
 export async function uploadPdf(file: File): Promise<PdfAttachment> {
+  if (!PDF_UPLOADS_ENABLED) {
+    throw new Error(PDF_UPLOADS_DISABLED_MESSAGE);
+  }
+
   if (file.size > MAX_PDF_BYTES) {
     throw new Error("The PDF is too large. Maximum size is 10 MB.");
   }
@@ -66,6 +77,8 @@ export async function uploadPdf(file: File): Promise<PdfAttachment> {
 }
 
 export async function deletePdf(url: string): Promise<void> {
+  if (!PDF_UPLOADS_ENABLED) return;
+
   try {
     await fetch(`/api/documents/upload?url=${encodeURIComponent(url)}`, {
       method: "DELETE",

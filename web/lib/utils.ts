@@ -5,6 +5,15 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
+// GitHub Pages builds set a project base path such as "/Car-ERP-CRM".
+// Next handles this for Link/router, but plain asset URLs need help.
+export const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
+export function withBasePath(path: string): string {
+  if (!path.startsWith("/") || !basePath) return path;
+  return `${basePath.replace(/\/+$/, "")}${path}`;
+}
+
 // Tanzanian shilling, labelled TSH across the app (whole numbers, no decimals)
 export const CURRENCY_CODE = "TSH";
 

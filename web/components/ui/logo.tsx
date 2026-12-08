@@ -1,4 +1,4 @@
-import { cn } from "@/lib/utils";
+import { cn, withBasePath } from "@/lib/utils";
 import Image from "next/image";
 
 interface LogoMarkProps {
@@ -11,7 +11,7 @@ export function LogoMark({ className, showWordmark = true }: LogoMarkProps) {
     <div className={cn("flex items-center gap-2.5", className)}>
       <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white p-1 dark:shadow-card">
         <Image
-          src="/images/logo1.png"
+          src={withBasePath("/images/logo1.png")}
           alt="Car-CRM-ERP logo"
           width={32}
           height={32}

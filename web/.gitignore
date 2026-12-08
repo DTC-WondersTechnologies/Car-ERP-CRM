@@ -51,3 +51,6 @@ lighthouse-*.json
 
 # locally uploaded PDFs (demo storage)
 /public/documents/uploads/
+
+# temporary API backup used by the GitHub Pages static build
+/.pages-api-backup/

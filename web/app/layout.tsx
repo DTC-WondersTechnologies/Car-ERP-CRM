@@ -15,7 +15,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteConfig.url),
+  // Use the origin only: Next.js already prepends `basePath` to file-based
+  // metadata images when building the GitHub Pages export.
+  metadataBase: new URL(new URL(siteConfig.url).origin),
   title: {
     default: siteConfig.name,
     template: `%s | ${siteConfig.name}`,

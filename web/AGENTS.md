@@ -25,6 +25,7 @@ Run from `web/`. Use **npm** — yarn is not available in this environment.
 | `npm run typecheck` | `tsc --noEmit`                      |
 | `npm run format`    | Prettier                            |
 | `npm run release:check` | lint + typecheck + build        |
+| `npm run build:pages` | Static export for GitHub Pages  |
 
 Run `npm run lint` and `npm run typecheck` after every change. Run `npm run build` before calling a larger task done.
 
@@ -41,7 +42,7 @@ Product routes live in `app/(admin)/` and are wrapped by the sidebar/header layo
 | `/customers`            | Customer directory                                         |
 | `/leads`                | Lead pipeline (new → contacted → negotiating → won/lost)   |
 | `/sales`                | Sales, receipts and profit per sold car                    |
-| `/sales/receipt/[id]`   | Printable customer receipt (A4 / Save as PDF)              |
+| `/sales/receipt?id=...`   | Printable customer receipt (A4 / Save as PDF)              |
 | `/reports`              | Profit per car + Monthly / Daily / Annual sales, CSV export |
 | `/analytics`            | Charts across stock, sales, expenses, leads, documents, customers |
 | `/staff`                | Staff and roles                                            |
@@ -121,9 +122,18 @@ Documents store an optional attachment on `CarDocumentExpiry`: `fileUrl`, `fileN
 - `PdfPreviewButton` opens the full-screen viewer (iframe + Download + Open in new tab). The "Open in new tab" fallback matters because iOS Safari often refuses inline PDFs.
 - This local storage only works on a writable Node host (`next dev` / `next start`). For serverless or read-only deployments, replace it with object storage (e.g. Supabase Storage) and keep the same metadata shape.
 
+## GitHub Pages static demo
+
+- `scripts/build-pages.mjs` (run by `npm run build:pages`) sets `GITHUB_PAGES=true` and `NEXT_PUBLIC_STATIC_DEMO=true`, moves `app/api` aside (Pages cannot run route handlers), runs `next build` with `output: "export"`, then restores `app/api`.
+- `next.config.ts` switches to static export, `trailingSlash`, `basePath` and unoptimized images only when `GITHUB_PAGES=true`.
+- `.github/workflows/deploy-pages.yml` computes the project base path (`/<repo>`, empty for `<owner>.github.io`), builds and deploys `web/out`.
+- `lib/pdf-upload.ts` exports `PDF_UPLOADS_ENABLED`; upload/replace/remove UI hides itself in the static demo. Seeded sample PDFs still preview.
+- Plain asset URLs must use `withBasePath()` from `lib/utils.ts`; `next/link` and the router handle the prefix themselves.
+- Receipts use the query-string route `/sales/receipt?id=…` because static export needs concrete paths, not dynamic segments.
+
 ## Printable receipts
 
-- The Sales table links each receipt number and its printer icon to `/sales/receipt/[id]`.
+- The Sales table links each receipt number and its printer icon to `/sales/receipt?id=…`.
 - The receipt page lives outside the admin layout, so printing contains only the receipt.
 - It reads the live store, shows company, customer, vehicle, payment, totals and signature details, and has a **Print / Save PDF** button.
 - Print rules live in `app/globals.css` under `@media print`; the `.print-hide` class hides the toolbar and on-screen tip.

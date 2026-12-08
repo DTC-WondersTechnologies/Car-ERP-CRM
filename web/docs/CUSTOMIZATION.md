@@ -9,10 +9,10 @@ export const siteConfig = {
   name: "Car-CRM-ERP",
   description: "ERP & CRM for Bingwa Wa Magari Used Company Ltd…",
   version: "0.1.0",
-  url: "https://car-crm-erp.vercel.app", // update when you deploy
+  url: "https://dtc-wonderstechnologies.github.io/Car-ERP-CRM", // update when you deploy
   author: {
     name: "Bingwa Wa Magari Used Company Ltd",
-    url: "https://car-crm-erp.vercel.app",
+    url: "https://dtc-wonderstechnologies.github.io/Car-ERP-CRM",
   },
 };
 ```

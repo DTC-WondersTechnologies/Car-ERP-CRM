@@ -33,6 +33,34 @@ the same `fileUrl` / `fileName` / `fileSize` metadata on documents.
 
 The same PDF-storage caveat applies.
 
+## GitHub Pages (static demo)
+
+The repository includes `.github/workflows/deploy-pages.yml`, which builds a
+static export and publishes it whenever `main` is pushed.
+
+- URL: `https://<owner>.github.io/<repo>/` (or `https://<owner>.github.io/`
+  when the repo is named `<owner>.github.io`)
+- Enable **Settings → Pages → Build and deployment → Source: GitHub Actions**
+  once; the workflow does the rest.
+- The workflow passes the correct `NEXT_PUBLIC_BASE_PATH` and
+  `NEXT_PUBLIC_SITE_URL`, then runs `npm run build:pages`.
+- `npm run build:pages` moves `app/api` aside for the export (Pages cannot run
+  route handlers) and restores it afterwards.
+- PDF upload is disabled in the static demo (`NEXT_PUBLIC_STATIC_DEMO=true`);
+  seeded sample PDFs still preview. Receipts print normally.
+- The demo is read-only from GitHub's perspective — edits live in the visitor's
+  browser via `localStorage`, so each visitor has their own copy.
+
+To preview the static export locally:
+
+```bash
+GITHUB_PAGES=true \
+NEXT_PUBLIC_BASE_PATH=/Car-ERP-CRM \
+NEXT_PUBLIC_SITE_URL=https://<owner>.github.io/Car-ERP-CRM \
+npm run build:pages
+npx serve out        # then open /Car-ERP-CRM/
+```
+
 ## Docker (self-hosting)
 
 ```dockerfile
