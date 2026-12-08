@@ -1,0 +1,24 @@
+const siteUrl = "https://car-crm-erp.vercel.app";
+
+export const siteConfig = {
+  name: "Car-CRM-ERP",
+  description:
+    "ERP & CRM for Bingwa Wa Magari Used Company Ltd — car stock, cost and profit per car, customer leads, sales and receipts, in TSH.",
+  version: "0.1.0",
+  url: siteUrl,
+  author: {
+    name: "Bingwa Wa Magari Used Company Ltd",
+    url: siteUrl,
+  },
+} as const;
+
+// Signed-in demo user shown in the header menu and profile pages.
+// Owner role per the Car ERP & CRM design (owner / manager / sales / accountant).
+export const demoUser = {
+  name: "Dina",
+  email: "dina@example.com",
+  role: "Owner",
+  phone: "+255 712 000 001",
+  location: "Dar es Salaam, Tanzania",
+  bio: "Owner at Bingwa Wa Magari Used Company Ltd. Tracking car stock, costs, leads, sales and receipts.",
+} as const;

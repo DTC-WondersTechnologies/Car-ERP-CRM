@@ -1,0 +1,38 @@
+# Car-CRM-ERP
+
+> Car-CRM-ERP is an ERP/CRM for Bingwa Wa Magari Used Company Ltd, a used-car
+> dealership in Dar es Salaam. It tracks car stock, purchase cost and profit per
+> car, expenses, documents, customers, leads, sales and receipts, reports and
+> analytics — in TSH. Built with Next.js 16, React 19, TypeScript and Tailwind
+> CSS v4.
+
+## About
+
+- Name: Car-CRM-ERP
+- Company: Bingwa Wa Magari Used Company Ltd
+- Location: Dar es Salaam, Tanzania
+- Currency: TSH
+- Built on a Next.js admin template; see `LICENSE` for the license and
+  copyright notice.
+
+## Main routes
+
+- `/dashboard` — stock, revenue, profit, follow-ups, expiring documents
+- `/cars` — car stock, costs and status
+- `/documents` — document expiry dates and attached PDFs
+- `/expenses` — per-car expenses
+- `/customers`, `/leads`, `/sales`, `/staff`
+- `/reports` — profit per car and monthly/daily/annual sales CSV exports
+- `/analytics` — charts across stock, sales, expenses, leads and customers
+
+## Run locally
+
+```bash
+npm install
+npm run dev      # http://localhost:3000
+npm run build
+npm run start
+```
+
+See `docs/` for installation, customization and deployment notes, and
+`AGENTS.md` for the full development guide.
